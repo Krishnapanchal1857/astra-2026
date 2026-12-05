@@ -841,63 +841,64 @@ document.addEventListener("DOMContentLoaded", () => {
     let message = "";
 
     // ASTRA daily messages
-    switch (today) {
-        case "2026-12-05":
-            message = "🌟 Welcome to ASTRA! Your talent deserves a stage. Join our cultural, arts and sports events!";
-            break;
+   switch (today) {
+    case "2026-12-05":
+        message = "🌟 ASTRA is coming! Get ready to showcase your talent.";
+        break;
 
-        case "2026-12-06":
-            message = "🎨 Creativity has no limits! Show your artistic skills and become part of ASTRA.";
-            break;
+    case "2026-12-06":
+        message = "🎨 Creativity, passion and talent — ASTRA welcomes you!";
+        break;
 
-        case "2026-12-07":
-            message = "🎤 Got a hidden talent? It's time to bring it into the spotlight at ASTRA!";
-            break;
+    case "2026-12-07":
+        message = "🎤 Your talent deserves a stage. Get ready for ASTRA!";
+        break;
 
-        case "2026-12-08":
-            message = "🏆 Don't just watch the excitement. Participate, compete and earn exciting rewards!";
-            break;
+    case "2026-12-08":
+        message = "🏆 Participate, compete and create unforgettable memories!";
+        break;
 
-        case "2026-12-09":
-            message = "✨ Dance, music, art or creativity — ASTRA welcomes every talent!";
-            break;
+    case "2026-12-09":
+        message = "✨ Dance, music, art and sports — there's something for everyone!";
+        break;
 
-        case "2026-12-10":
-            message = "🔥 Your stage is waiting! Get ready to showcase your skills at ASTRA.";
-            break;
+    case "2026-12-10":
+        message = "🔥 The excitement is building! ASTRA is getting closer.";
+        break;
 
-        case "2026-12-11":
-            message = "🎭 Experience culture, creativity and unforgettable performances. Be part of ASTRA!";
-            break;
+    case "2026-12-11":
+        message = "🚀 Prepare yourself for three days of talent and celebration!";
+        break;
 
-        case "2026-12-12":
-            message = "🚀 Step outside your comfort zone. Participate, connect and create memories!";
-            break;
+    case "2026-12-12":
+        title = "Only 2 Days to Go! ⏳";
+        message = "ASTRA begins on 14 December! Get ready for the excitement.";
+        break;
 
-        case "2026-12-13":
-            message = "🎉 The excitement is building! Don't miss your opportunity to shine at ASTRA.";
-            break;
+    case "2026-12-13":
+        title = "Tomorrow is the Day! 🚨";
+        message = "Only ONE day left! ASTRA begins tomorrow. Let the excitement begin!";
+        break;
 
-        case "2026-12-14":
-            title = "Only 2 Days Left! ⏳";
-            message = "Get ready! ASTRA is almost here. Bring your energy, creativity and talent!";
-            break;
+    case "2026-12-14":
+        title = "ASTRA Day 1 Begins! 🎊";
+        message = "The wait is over! ASTRA 2026 starts today. Let the celebrations begin!";
+        break;
 
-        case "2026-12-15":
-            title = "Tomorrow is the Day! 🚨";
-            message = "Only ONE day left! Prepare yourself for an unforgettable ASTRA experience.";
-            break;
+    case "2026-12-15":
+        title = "ASTRA Day 2! 🔥";
+        message = "The celebration continues! Enjoy another day of talent, creativity and competition.";
+        break;
 
-        case "2026-12-16":
-            title = "ASTRA Begins Today! 🎊";
-            message = "The wait is over! Celebrate talent, creativity and passion. Welcome to ASTRA 2026!";
-            break;
+    case "2026-12-16":
+        title = "ASTRA Finale Day! 🏆";
+        message = "It's the final day of ASTRA 2026! Make every moment unforgettable.";
+        break;
 
-        default:
-            bot.style.display = "none";
-            return;
-    }
-
+    default:
+        bot.style.display = "none";
+        return;
+}
     // Update message
     titleText.textContent = title;
     messageText.textContent = message;
