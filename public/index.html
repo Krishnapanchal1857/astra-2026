@@ -286,6 +286,163 @@
   #ctop .cl-right{grid-column:3;grid-row:1}
   #ctop #nav{grid-column:1/-1;grid-row:2;max-width:720px}
 }
+
+/* ================= ASTRA ROBOT WELCOME ASSISTANT ================= */
+
+#astra-bot {
+  position: fixed;
+  right: 28px;
+  bottom: 105px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--nav);
+  pointer-events: none;
+}
+
+#astra-bot * {
+  box-sizing: border-box;
+}
+
+#astra-bubble {
+  width: min(310px, calc(100vw - 36px));
+  padding: 17px;
+  border: 1px solid rgba(255, 155, 90, .45);
+  border-radius: 16px;
+  background: rgba(9, 13, 24, .94);
+  color: #f2f4f8;
+  box-shadow: 0 12px 40px rgba(0,0,0,.4),
+              0 0 25px rgba(255,120,60,.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  transform: translateY(15px) scale(.94);
+  transition: opacity .4s ease, transform .4s ease;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+#astra-bot.show-message #astra-bubble {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+#astra-bot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#astra-bot-header strong {
+  font-size: 12px;
+  letter-spacing: .15em;
+  color: #ffad70;
+}
+
+#astra-bot-close {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+#astra-bubble h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+#astra-bubble p {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(255,255,255,.78);
+}
+
+#astra-bubble .bot-highlight {
+  color: #ffae72;
+  font-weight: 700;
+}
+
+#astra-bot-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,180,120,.7);
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(135deg,#ff713e,#ed3d52);
+  box-shadow: 0 8px 28px rgba(255,80,50,.4);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: botFloat 2.5s ease-in-out infinite;
+  transition: transform .3s, box-shadow .3s;
+}
+
+#astra-bot-icon:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 30px rgba(255,120,60,.7);
+}
+
+#astra-bot-icon svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes botFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media(max-width:860px) {
+  #astra-bot {
+    right: 14px;
+    bottom: 85px;
+    gap: 9px;
+  }
+
+  #astra-bubble {
+    width: min(285px, calc(100vw - 28px));
+    padding: 14px;
+  }
+
+  #astra-bubble h3 {
+    font-size: 15px;
+  }
+
+  #astra-bubble p {
+    font-size: 12px;
+  }
+
+  #astra-bot-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #astra-bot-icon {
+    animation: none;
+  }
+
+  #astra-bubble {
+    transition: none;
+  }
+}
+
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/favicon-180.png"></head>
 <body>
@@ -380,6 +537,37 @@
 
   <div id="hint"><span>SCROLL</span><i></i></div>
   <div id="bar"><i id="barFill"></i></div>
+
+<!-- ASTRA ROBOT WELCOME ASSISTANT -->
+<div id="astra-bot" aria-label="ASTRA welcome assistant">
+
+  <div id="astra-bubble" role="status" aria-live="polite">
+
+    <div id="astra-bot-header">
+      <strong>✦ ASTRA AI ASSISTANT</strong>
+      <button id="astra-bot-close" aria-label="Close message">×</button>
+    </div>
+
+    <h3 id="astra-bot-title">Hey, Future Star! 👋</h3>
+
+<p class="astra-message">
+  Welcome to ASTRA! Your talent deserves a stage.
+</p>
+
+  </div>
+
+  <button id="astra-bot-icon" aria-label="Open ASTRA welcome message">
+    <svg viewBox="0 0 24 24">
+      <rect x="4" y="7" width="16" height="13" rx="4"/>
+      <path d="M12 3v4M9 3h6"/>
+      <circle cx="9" cy="12" r="1"/>
+      <circle cx="15" cy="12" r="1"/>
+      <path d="M9 16h6M2 11v5M22 11v5"/>
+    </svg>
+  </button>
+
+</div>
+
 </main>
 
 <script>
@@ -630,6 +818,123 @@ f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObse
       g.querySelector('button').onclick=logout; m.replaceWith(g); }
   }catch(e){}
 })();
+
+document.addEventListener("DOMContentLoaded", () => {
+    const bot = document.getElementById("astra-bot");
+    const bubble = document.getElementById("astra-bubble");
+    const botIcon = document.getElementById("astra-bot-icon");
+    const closeBtn = document.getElementById("astra-bot-close");
+    const messageText = bubble?.querySelector(".astra-message");
+    const titleText = document.getElementById("astra-bot-title");
+
+    if (!bot || !bubble || !botIcon || !messageText) return;
+
+    // Use local date
+    const now = new Date();
+    const today = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+    ].join("-");
+
+    let title = "Hey, Future Star! 👋";
+    let message = "";
+
+    // ASTRA daily messages
+    switch (today) {
+        case "2026-12-05":
+            message = "🌟 Welcome to ASTRA! Your talent deserves a stage. Join our cultural, arts and sports events!";
+            break;
+
+        case "2026-12-06":
+            message = "🎨 Creativity has no limits! Show your artistic skills and become part of ASTRA.";
+            break;
+
+        case "2026-12-07":
+            message = "🎤 Got a hidden talent? It's time to bring it into the spotlight at ASTRA!";
+            break;
+
+        case "2026-12-08":
+            message = "🏆 Don't just watch the excitement. Participate, compete and earn exciting rewards!";
+            break;
+
+        case "2026-12-09":
+            message = "✨ Dance, music, art or creativity — ASTRA welcomes every talent!";
+            break;
+
+        case "2026-12-10":
+            message = "🔥 Your stage is waiting! Get ready to showcase your skills at ASTRA.";
+            break;
+
+        case "2026-12-11":
+            message = "🎭 Experience culture, creativity and unforgettable performances. Be part of ASTRA!";
+            break;
+
+        case "2026-12-12":
+            message = "🚀 Step outside your comfort zone. Participate, connect and create memories!";
+            break;
+
+        case "2026-12-13":
+            message = "🎉 The excitement is building! Don't miss your opportunity to shine at ASTRA.";
+            break;
+
+        case "2026-12-14":
+            title = "Only 2 Days Left! ⏳";
+            message = "Get ready! ASTRA is almost here. Bring your energy, creativity and talent!";
+            break;
+
+        case "2026-12-15":
+            title = "Tomorrow is the Day! 🚨";
+            message = "Only ONE day left! Prepare yourself for an unforgettable ASTRA experience.";
+            break;
+
+        case "2026-12-16":
+            title = "ASTRA Begins Today! 🎊";
+            message = "The wait is over! Celebrate talent, creativity and passion. Welcome to ASTRA 2026!";
+            break;
+
+        default:
+            bot.style.display = "none";
+            return;
+    }
+
+    // Update message
+    titleText.textContent = title;
+    messageText.textContent = message;
+
+    let hideTimer;
+
+    function showPopup() {
+        bot.classList.add("show-message");
+
+        clearTimeout(hideTimer);
+
+        hideTimer = setTimeout(() => {
+            closePopup();
+        }, 10000);
+    }
+
+    function closePopup() {
+        bot.classList.remove("show-message");
+        clearTimeout(hideTimer);
+    }
+
+    // Automatically show popup
+    setTimeout(showPopup, 2000);
+
+    // Robot button
+    botIcon.addEventListener("click", () => {
+        if (bot.classList.contains("show-message")) {
+            closePopup();
+        } else {
+            showPopup();
+        }
+    });
+
+    // Close button
+    closeBtn?.addEventListener("click", closePopup);
+});
+
 </script>
 </body>
 </html>
