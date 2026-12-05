@@ -1433,6 +1433,274 @@
         translate: none
       }
     }
+
+      /* ASTRA PROMO SYSTEM */
+  #astra-promo-system {
+    --ap-cream: #fbe9c6;
+    --ap-ink: #1a0b10;
+    --ap-sun: #ffb23e;
+    --ap-rose: #e58f8a;
+    font-family: 'Alegreya Sans', sans-serif;
+    color: var(--ap-cream);
+  }
+
+  /* HERO COUNTDOWN */
+  .ap-countdown {
+    width: min(560px, 90vw);
+    padding: 15px;
+    margin: 8px auto;
+    background: rgba(26,11,16,.68);
+    border: 1px solid rgba(255,210,130,.55);
+    backdrop-filter: blur(12px);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.3);
+  }
+
+  .ap-countdown-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(11px, 2vw, 15px);
+    color: var(--ap-sun);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .ap-timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+  }
+
+  .ap-time-unit {
+    background: rgba(255,178,62,.1);
+    border: 1px solid rgba(255,178,62,.3);
+    padding: 10px 3px;
+    border-radius: 5px;
+  }
+
+  .ap-time-number {
+    display: block;
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(19px, 4vw, 30px);
+    color: #fff0c0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ap-time-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--ap-rose);
+    text-transform: uppercase;
+  }
+
+  .ap-deadline {
+    font-size: 12px;
+    margin-top: 10px;
+    color: var(--ap-cream);
+    opacity: .85;
+  }
+
+  /* PROMOTIONAL POPUP */
+  .ap-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    background: rgba(8,4,8,.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .45s, visibility .45s;
+  }
+
+  .ap-overlay.ap-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ap-modal {
+    position: relative;
+    width: min(510px, 100%);
+    max-height: 90svh;
+    overflow-y: auto;
+    background:
+      radial-gradient(circle at 90% 0%, rgba(255,178,62,.23), transparent 40%),
+      linear-gradient(145deg,#35151f,#16090f 75%);
+    border: 1px solid rgba(255,178,62,.7);
+    border-radius: 12px;
+    padding: clamp(22px,5vw,36px);
+    text-align: center;
+    box-shadow: 0 25px 100px rgba(0,0,0,.65),
+                0 0 35px rgba(255,178,62,.15);
+    transform: translateY(45px) scale(.94);
+    transition: transform .55s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .ap-visible .ap-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .ap-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.08);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .ap-close:hover {
+    background: var(--ap-sun);
+    color: var(--ap-ink);
+  }
+
+  .ap-eyebrow {
+    display: inline-block;
+    color: var(--ap-sun);
+    font-family: 'Bungee', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border: 1px solid rgba(255,178,62,.4);
+    padding: 7px 12px;
+    margin-bottom: 16px;
+  }
+
+  .ap-heading {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(23px,5vw,34px);
+    line-height: 1.25;
+    color: var(--ap-cream);
+    margin: 0 0 15px;
+  }
+
+  .ap-heading span {
+    color: var(--ap-sun);
+  }
+
+  .ap-description {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #f5d9c0;
+    margin: 0 auto 20px;
+    max-width: 390px;
+  }
+
+  .ap-discount {
+    margin: 20px 0;
+    padding: 18px 12px;
+    border: 1px dashed rgba(255,178,62,.7);
+    background: rgba(255,178,62,.08);
+    border-radius: 8px;
+  }
+
+  .ap-discount-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: 11px;
+    color: var(--ap-rose);
+    letter-spacing: 1px;
+  }
+
+  .ap-discount-value {
+    display: block;
+    margin: 8px 0;
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(36px,9vw,57px);
+    color: var(--ap-sun);
+    text-shadow: 0 0 25px rgba(255,178,62,.4);
+    animation: ap-glow 2s infinite alternate;
+  }
+
+  @keyframes ap-glow {
+    from { text-shadow: 0 0 8px rgba(255,178,62,.3); }
+    to { text-shadow: 0 0 28px rgba(255,178,62,.8); }
+  }
+
+  .ap-discount-note {
+    font-size: 13px;
+    color: #e8c7b2;
+    line-height: 1.4;
+  }
+
+  .ap-cta {
+    display: block;
+    width: 100%;
+    padding: 15px 12px;
+    background: linear-gradient(90deg,#ffb23e,#ff8c42);
+    border: 0;
+    border-radius: 5px;
+    color: #1a0b10;
+    font-family: 'Bungee', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+    box-sizing: border-box;
+  }
+
+  .ap-cta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(255,178,62,.3);
+  }
+
+  .ap-later {
+    display: inline-block;
+    margin-top: 15px;
+    background: transparent;
+    border: 0;
+    color: #e5c7bc;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  .ap-later:hover {
+    color: var(--ap-sun);
+  }
+
+  .ap-spark {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: var(--ap-sun);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: ap-float 5s linear infinite;
+  }
+
+  @keyframes ap-float {
+    0% { transform: translateY(25px); opacity: 0; }
+    20% { opacity: .8; }
+    100% { transform: translateY(-180px); opacity: 0; }
+  }
+
+  .ap-closed {
+    color: var(--ap-rose);
+    font-family: 'Bungee', sans-serif;
+    font-size: 18px;
+  }
+
+  @media(max-width:480px) {
+    .ap-modal { padding: 27px 18px; }
+    .ap-description { font-size: 15px; }
+    .ap-countdown { padding: 11px 8px; }
+    .ap-time-unit { padding: 8px 2px; }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    .ap-modal, .ap-overlay, .ap-discount-value {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
   </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/favicon-180.png"></head>
 
@@ -1890,6 +2158,345 @@
       const io = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target) } }), { threshold: .15 });
       document.querySelectorAll('.as').forEach(s => io.observe(s));
     })();
+    (() => {
+  'use strict';
+
+  /* ======================================
+     ASTRA CONFIGURATION
+  ====================================== */
+
+  const ASTRA_PROMO = {
+
+    // Final registration deadline
+    deadline: '2026-12-14T12:00:00+05:30',
+
+    // Popup delay in milliseconds
+    popupDelay: 10000,
+
+    // More than 5 events means 6 or more
+    minimumEvents: 6,
+
+    // IMPORTANT:
+    // Enter the committee-approved percentage.
+    // Keep null until officially confirmed.
+    discountPercent: null,
+
+    // Registration destination
+    registerURL: 'register.html',
+
+    // Prevent repeated popup in same session
+    sessionKey: 'astra_promo_seen_2026'
+  };
+
+  const deadline = new Date(ASTRA_PROMO.deadline).getTime();
+
+  /* ======================================
+     1. INSERT COUNTDOWN INTO HERO
+  ====================================== */
+
+  const dateElement = document.getElementById('axDate');
+
+  if (dateElement && !document.getElementById('astra-countdown')) {
+
+    const countdown = document.createElement('div');
+
+    countdown.className = 'ap-countdown';
+    countdown.id = 'astra-countdown';
+
+    countdown.innerHTML = `
+      <div class="ap-countdown-label">
+        REGISTRATIONS CLOSE IN
+      </div>
+
+      <div class="ap-timer" aria-label="Registration countdown">
+
+        <div class="ap-time-unit">
+          <span class="ap-time-number" id="ap-days">00</span>
+          <span class="ap-time-label">Days</span>
+        </div>
+
+        <div class="ap-time-unit">
+          <span class="ap-time-number" id="ap-hours">00</span>
+          <span class="ap-time-label">Hours</span>
+        </div>
+
+        <div class="ap-time-unit">
+          <span class="ap-time-number" id="ap-minutes">00</span>
+          <span class="ap-time-label">Minutes</span>
+        </div>
+
+        <div class="ap-time-unit">
+          <span class="ap-time-number" id="ap-seconds">00</span>
+          <span class="ap-time-label">Seconds</span>
+        </div>
+
+      </div>
+
+      <div class="ap-deadline">
+        LAST DATE: 14 DECEMBER 2026 | 12:00 PM IST
+      </div>
+    `;
+
+    dateElement.insertAdjacentElement('afterend', countdown);
+  }
+
+  /* ======================================
+     2. LIVE COUNTDOWN
+  ====================================== */
+
+  let countdownInterval;
+
+  function updateCountdown() {
+
+    const now = Date.now();
+    const remaining = deadline - now;
+
+    if (remaining <= 0) {
+
+      clearInterval(countdownInterval);
+
+      const timer = document.querySelector('.ap-timer');
+      const label = document.querySelector('.ap-countdown-label');
+      const note = document.querySelector('.ap-deadline');
+
+      if (timer) timer.style.display = 'none';
+
+      if (label) {
+        label.textContent = 'REGISTRATION DEADLINE PASSED';
+      }
+
+      if (note) {
+        note.innerHTML = '<span class="ap-closed">REGISTRATIONS CLOSED</span>';
+      }
+
+      // Hide registration CTAs after the deadline
+      document.querySelectorAll(
+        '.ax-cta a[href*="register"], #axLinks a[href*="register"]'
+      ).forEach(link => {
+        link.style.display = 'none';
+      });
+
+      closePopup();
+
+      return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    const values = {
+      'ap-days': days,
+      'ap-hours': hours,
+      'ap-minutes': minutes,
+      'ap-seconds': seconds
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+      const element = document.getElementById(id);
+
+      if (element) {
+        element.textContent = String(value).padStart(2, '0');
+      }
+    });
+  }
+
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 1000);
+
+  /* ======================================
+     3. CREATE PROMOTIONAL POPUP
+  ====================================== */
+
+  const overlay = document.createElement('div');
+
+  overlay.id = 'astra-promo-system';
+  overlay.className = 'ap-overlay';
+
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'ap-title');
+
+  const discountText = ASTRA_PROMO.discountPercent !== null
+    ? ASTRA_PROMO.discountPercent + '% OFF'
+    : 'DISCOUNT 20 %';
+
+  overlay.innerHTML = `
+
+    <div class="ap-modal">
+
+      <button class="ap-close"
+        type="button"
+        aria-label="Close popup">
+        &times;
+      </button>
+
+      <div class="ap-eyebrow">
+        ASTRA 2026–27 PRESENTS
+      </div>
+
+      <h2 class="ap-heading" id="ap-title">
+        HEY! WHY ARE YOU <span>WAITING?</span> 👀
+      </h2>
+
+      <p class="ap-description">
+        Your ASTRA experience is waiting for you!
+        Explore exciting events, showcase your talent,
+        compete with other colleges, and create
+        unforgettable memories.
+      </p>
+
+      <div class="ap-discount">
+
+        <div class="ap-discount-title">
+          EXCLUSIVE PARTICIPATION REWARD
+        </div>
+
+        <span class="ap-discount-value">
+          ${discountText}
+        </span>
+
+        <div class="ap-discount-note">
+          Participating in 6 or more events?
+          You may be eligible for an exclusive
+          ASTRA participation discount!
+          <br><br>
+          Subject to eligibility and committee confirmation.
+        </div>
+
+      </div>
+
+      <a href="${ASTRA_PROMO.registerURL}" class="ap-cta">
+        REGISTER NOW 🚀
+      </a>
+
+      <button class="ap-later" type="button">
+        Maybe Later
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  /* ======================================
+     4. POPUP CONTROLS
+  ====================================== */
+
+  let previousOverflow = '';
+
+  function openPopup() {
+
+    if (Date.now() >= deadline) return;
+
+    if (overlay.classList.contains('ap-visible')) return;
+
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    overlay.classList.add('ap-visible');
+
+    const closeButton = overlay.querySelector('.ap-close');
+
+    setTimeout(() => closeButton.focus(), 100);
+
+    createSparks();
+  }
+
+  function closePopup() {
+
+    overlay.classList.remove('ap-visible');
+
+    document.body.style.overflow = previousOverflow;
+
+    try {
+      sessionStorage.setItem(ASTRA_PROMO.sessionKey, 'true');
+    } catch (error) {
+      // Session storage may be unavailable.
+    }
+  }
+
+  overlay.querySelector('.ap-close')
+    .addEventListener('click', closePopup);
+
+  overlay.querySelector('.ap-later')
+    .addEventListener('click', closePopup);
+
+  overlay.addEventListener('click', event => {
+
+    if (event.target === overlay) {
+      closePopup();
+    }
+
+  });
+
+  document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape' &&
+        overlay.classList.contains('ap-visible')) {
+
+      closePopup();
+    }
+
+  });
+
+  /* ======================================
+     5. AUTOMATIC POPUP
+  ====================================== */
+
+  let alreadySeen = false;
+
+  try {
+    alreadySeen = sessionStorage.getItem(
+      ASTRA_PROMO.sessionKey
+    ) === 'true';
+  } catch (error) {
+    alreadySeen = false;
+  }
+
+  if (!alreadySeen && Date.now() < deadline) {
+
+    setTimeout(() => {
+
+      if (Date.now() < deadline) {
+        openPopup();
+      }
+
+    }, ASTRA_PROMO.popupDelay);
+
+  }
+
+  /* ======================================
+     6. CINEMATIC SPARK EFFECT
+  ====================================== */
+
+  function createSparks() {
+
+    const modal = overlay.querySelector('.ap-modal');
+
+    if (modal.querySelector('.ap-spark')) return;
+
+    for (let i = 0; i < 12; i++) {
+
+      const spark = document.createElement('span');
+
+      spark.className = 'ap-spark';
+
+      spark.style.left = Math.random() * 95 + '%';
+      spark.style.bottom = Math.random() * 30 + '%';
+
+      spark.style.animationDelay =
+        Math.random() * 4 + 's';
+
+      spark.style.animationDuration =
+        (3 + Math.random() * 4) + 's';
+
+      modal.appendChild(spark);
+    }
+  }
+
+})();
   </script>
 <section id="all-events" aria-label="All events"></section>
 <script src="/js/event-list.js" defer></script>
