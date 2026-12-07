@@ -3,6 +3,8 @@ dist/
 .DS_Store
 .vercel
 .env
+.env.local
+.env.example
 .env.*
 **/.env
 **/.env.*
