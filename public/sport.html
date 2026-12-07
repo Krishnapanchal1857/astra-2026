@@ -634,7 +634,7 @@ html.sched-lock{overflow:hidden}
         <div class="rt-box"><b id="rtS">00</b><span>Seconds</span></div>
     </div>
     <div class="rt-closed">Registrations Closed</div>
-    <div class="rt-note" id="rtNote">Last date: 14th December, 11:59 PM</div>
+    <div class="rt-note" id="rtNote">Last date: 14th December, 09:00 AM</div>
 </div>
     </header>
 
@@ -738,7 +738,7 @@ html.sched-lock{overflow:hidden}
 
         // ===== Registration countdown (ends 14 Dec 2026, 11:59:59 PM) =====
 (function () {
-    const DEADLINE = new Date(2026, 11, 14, 23, 59, 59).getTime();
+    const DEADLINE = new Date(2026, 11, 14, 09, 00, 00).getTime();
     const $ = id => document.getElementById(id), pad = v => String(v).padStart(2, '0');
     const box = $('regTimer'); let closed = false;
 
