@@ -825,43 +825,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ASTRA daily messages
   
-    // Update message
-    titleText.textContent = title;
-    messageText.textContent = message;
-
-    let hideTimer;
-
-    function showPopup() {
-        bot.classList.add("show-message");
-
-        clearTimeout(hideTimer);
-
-        hideTimer = setTimeout(() => {
-            closePopup();
-        }, 5 * 60 * 1000);
-    }
-
-    function closePopup() {
-        bot.classList.remove("show-message");
-        clearTimeout(hideTimer);
-    }
-
-    // Automatically show popup
-    setTimeout(showPopup, 2000);
-
-    // Robot button
-    botIcon.addEventListener("click", () => {
-        if (bot.classList.contains("show-message")) {
-            closePopup();
-        } else {
-            showPopup();
-        }
-    });
-
-    // Close button
-    closeBtn?.addEventListener("click", closePopup);
-});
-
+    
 </script>
 </body>
 </html>
