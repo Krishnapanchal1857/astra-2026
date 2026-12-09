@@ -538,23 +538,6 @@
   <div id="hint"><span>SCROLL</span><i></i></div>
   <div id="bar"><i id="barFill"></i></div>
 
-<!-- ASTRA ROBOT WELCOME ASSISTANT -->
-<div id="astra-bot" aria-label="ASTRA welcome assistant">
-
-  <div id="astra-bubble" role="status" aria-live="polite">
-
-    <div id="astra-bot-header">
-      <strong>✦ ASTRA AI ASSISTANT</strong>
-      <button id="astra-bot-close" aria-label="Close message">×</button>
-    </div>
-
-    <h3 id="astra-bot-title">Hey, Future Star! 👋</h3>
-
-<p class="astra-message">
-  Welcome to ASTRA! Your talent deserves a stage.
-</p>
-
-  </div>
 
   <button id="astra-bot-icon" aria-label="Open ASTRA welcome message">
     <svg viewBox="0 0 24 24">
@@ -841,64 +824,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let message = "";
 
     // ASTRA daily messages
-   switch (today) {
-    case "2026-12-05":
-        message = "🌟 ASTRA is coming! Get ready to showcase your talent.";
-        break;
-
-    case "2026-12-06":
-        message = "🎨 Creativity, passion and talent — ASTRA welcomes you!";
-        break;
-
-    case "2026-12-07":
-        message = "🎤 Your talent deserves a stage. Get ready for ASTRA!";
-        break;
-
-    case "2026-12-08":
-        message = "🏆 Participate, compete and create unforgettable memories!";
-        break;
-
-    case "2026-12-09":
-        message = "✨ Dance, music, art and sports — there's something for everyone!";
-        break;
-
-    case "2026-12-10":
-        message = "🔥 The excitement is building! ASTRA is getting closer.";
-        break;
-
-    case "2026-12-11":
-        message = "🚀 Prepare yourself for three days of talent and celebration!";
-        break;
-
-    case "2026-12-12":
-        title = "Only 2 Days to Go! ⏳";
-        message = "ASTRA begins on 14 December! Get ready for the excitement.";
-        break;
-
-    case "2026-12-13":
-        title = "Tomorrow is the Day! 🚨";
-        message = "Only ONE day left! ASTRA begins tomorrow. Let the excitement begin!";
-        break;
-
-    case "2026-12-14":
-        title = "ASTRA Day 1 Begins! 🎊";
-        message = "The wait is over! ASTRA 2026 starts today. Let the celebrations begin!";
-        break;
-
-    case "2026-12-15":
-        title = "ASTRA Day 2! 🔥";
-        message = "The celebration continues! Enjoy another day of talent, creativity and competition.";
-        break;
-
-    case "2026-12-16":
-        title = "ASTRA Finale Day! 🏆";
-        message = "It's the final day of ASTRA 2026! Make every moment unforgettable.";
-        break;
-
-    default:
-        bot.style.display = "none";
-        return;
-}
+  
     // Update message
     titleText.textContent = title;
     messageText.textContent = message;
